@@ -48,6 +48,26 @@ resource "aws_ecs_task_definition" "app" {
   }
 }
 
+resource "aws_ecs_service" "app" {
+  name            = "ecsv1-threatmod-service"
+  cluster         = aws_ecs_cluster.main.id
+  task_definition = aws_ecs_task_definition.app.arn
+  desired_count   = 1
+  launch_type     = "FARGATE"
+
+  network_configuration {
+    subnets          = var.private_subnet_ids
+    security_groups  = [var.ecs_sg_id]
+    assign_public_ip = false
+  }
+
+  load_balancer {
+    target_group_arn = var.target_group_arn
+    container_name   = "threatmod"
+    container_port   = 8080
+  }
+}
+
 data "aws_iam_policy_document" "ecs_task_execution_assume_role" {
   statement {
     actions = ["sts:AssumeRole"]
