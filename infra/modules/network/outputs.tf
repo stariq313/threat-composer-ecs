@@ -14,4 +14,6 @@ output "private_subnet_ids" {
     aws_subnet.private_a.id,
     aws_subnet.private_b.id
   ]
+
+  depends_on = [aws_route_table.private_rt]
 }

@@ -16,10 +16,15 @@ resource "aws_ecs_task_definition" "app" {
   memory                   = "512"
   execution_role_arn       = aws_iam_role.ecs_task_execution_role.arn
 
+  runtime_platform {
+    operating_system_family = "LINUX"
+    cpu_architecture        = "X86_64"
+  }
+
   container_definitions = jsonencode([
     {
       name      = "threatmod"
-      image     = "578254122438.dkr.ecr.eu-west-2.amazonaws.com/ecsv1-threatmod:v1-8080"
+      image     = "${var.ecr_repository_url}:v1-8080"
       essential = true
 
       portMappings = [

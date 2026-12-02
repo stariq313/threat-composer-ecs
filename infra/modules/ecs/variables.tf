@@ -12,3 +12,8 @@ variable "target_group_arn" {
   type        = string
   description = "Connects ECS service to ALB target group"
 }
+
+variable "ecr_repository_url" {
+  type        = string
+  description = "ECR repository URL used to pull the application image"
+}

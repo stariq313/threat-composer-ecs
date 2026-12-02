@@ -13,6 +13,7 @@ module "ecs" {
   private_subnet_ids = module.network.private_subnet_ids
   ecs_sg_id          = module.security.ecs_sg_id
   target_group_arn   = module.alb.target_group_arn
+  ecr_repository_url = aws_ecr_repository.app.repository_url
 }
 
 module "alb" {
