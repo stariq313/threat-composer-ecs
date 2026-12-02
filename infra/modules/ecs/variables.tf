@@ -17,3 +17,8 @@ variable "ecr_repository_url" {
   type        = string
   description = "ECR repository URL used to pull the application image"
 }
+
+variable "deploy_app" {
+  type        = bool
+  description = "Whether to deploy the ECS Fargate service"
+}
