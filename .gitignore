@@ -4,3 +4,24 @@
 **/terraform.tfstate.backup
 **/terraform.tfstate.backup.*
 **/*.tfplan
+
+# Application dependencies
+**/node_modules/
+
+# Generated application files
+app/**/build/
+app/**/dist/
+app/.nx/cache/
+app/**/coverage/
+
+# Local environment and secrets
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars.json
+
+# Operating system
+.DS_Store
