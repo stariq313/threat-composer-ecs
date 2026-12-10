@@ -38,7 +38,8 @@ ENV DISABLE_ESLINT_PLUGIN=true
 RUN yarn workspace @aws/threat-composer-app compile:website
 
 # === Stage 2: Runtime ===
-FROM nginx:alpine-slim@sha256:a716a2895ddba4fa7fca05e1003579f76d3d304932781426a211bc72b51f0c4e
+FROM nginx:alpine-slim@sha256:a97e53d8e908053968e414bc3ab19760710ece8bd5a509a93ba522ad22c6d81e
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client zlib
 
 RUN addgroup -S web && adduser -S web -G web
 
