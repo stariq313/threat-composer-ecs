@@ -63,3 +63,25 @@ jobs:
       - name: Remove test container
         if: always()
         run: docker rm -f threatmod-test || true
+
+      - name: Scan image with Grype
+        id: grype
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: threatmod:ci-test
+          grype-version: 'v0.122.1'
+          fail-build: true
+          severity-cutoff: high
+          only-fixed: false
+          output-format: json
+          output-file: grype-report.json
+          cache-db: true
+
+      - name: Upload Grype report
+        if: ${{ !cancelled() && (steps.grype.outcome == 'success' || steps.grype.outcome == 'failure') }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: grype-report
+          path: grype-report.json
+          retention-days: 30
+          if-no-files-found: error
